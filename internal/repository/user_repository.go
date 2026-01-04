@@ -22,3 +22,7 @@ func (r *UserRepository) FindByEmail(email string) (*model.User, error) {
 	}
 	return &user, nil
 }
+
+func (r *UserRepository) Create(user *model.User) error {
+	return r.db.Create(user).Error
+}

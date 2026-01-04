@@ -25,6 +25,10 @@ func main() {
 
 	r := gin.Default()
 	r.POST("/login", authHandler.Login)
+	r.POST("/regist", authHandler.Register)
+		for _, route := range r.Routes() {
+		log.Println(route.Method, route.Path)
+	}
 
 	r.Run(":8080")
 }
